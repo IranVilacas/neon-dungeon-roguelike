@@ -1,0 +1,13 @@
+{
+  "name": "neon-dungeon-roguelike",
+  "version": "1.0.0",
+  "description": "Roguelike neon jogável no navegador: dungeon procedural, combate por turno, inventário e save local. HTML/CSS/JS puros, sem dependências.",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/game-core.js && node --check src/main.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}

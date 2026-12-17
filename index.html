@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Dungeon — Roguelike</title>
+  <meta name="description" content="Roguelike neon jogável no navegador: dungeon procedural, combate por turno, inventário e save local. Sem dependências.">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>NEON<span>DUNGEON</span></h1>
+    <p class="tagline">Roguelike por turno · dungeon procedural · sobreviva e desça</p>
+  </header>
+
+  <main class="layout">
+    <section class="board-card" aria-label="Tabuleiro do jogo">
+      <canvas id="board" width="816" height="528" aria-label="Mapa da masmorra"></canvas>
+      <div id="overlay" class="overlay hidden" role="dialog" aria-live="polite">
+        <h2 id="overlay-title">Fim de jogo</h2>
+        <p id="overlay-text"></p>
+        <button id="overlay-restart" type="button">Jogar de novo</button>
+      </div>
+      <div class="dpad" aria-label="Controles de movimento">
+        <span></span><button type="button" data-move="0,-1" aria-label="Mover para cima">▲</button><span></span>
+        <button type="button" data-move="-1,0" aria-label="Mover para esquerda">◀</button>
+        <button type="button" id="btn-wait" aria-label="Esperar um turno">●</button>
+        <button type="button" data-move="1,0" aria-label="Mover para direita">▶</button>
+        <span></span><button type="button" data-move="0,1" aria-label="Mover para baixo">▼</button><span></span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <section class="card hud" aria-label="Status do herói">
+        <div class="hud-row"><span>Andar</span><strong id="hud-depth">1</strong>
+          <span>Nível</span><strong id="hud-level">1</strong>
+          <span>Turno</span><strong id="hud-turn">0</strong></div>
+        <label>Vida <span id="hud-hp-text">30/30</span></label>
+        <div class="bar"><div id="hud-hp" class="bar-fill hp"></div></div>
+        <label>XP <span id="hud-xp-text">0/20</span></label>
+        <div class="bar"><div id="hud-xp" class="bar-fill xp"></div></div>
+        <div class="hud-row">
+          <span>ATQ <strong id="hud-atk">6</strong></span>
+          <span>DEF <strong id="hud-def">1</strong></span>
+          <span>Moedas <strong id="hud-gold">0</strong></span>
+          <span>Pontos <strong id="hud-score">0</strong></span>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Inventário">
+        <h2>Inventário</h2>
+        <ul id="inventory" class="inventory"></ul>
+        <div class="actions">
+          <button type="button" id="btn-potion">Usar poção (Q)</button>
+          <button type="button" id="btn-descend">Descer escada (Enter)</button>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Partida">
+        <h2>Partida</h2>
+        <label class="seed-label" for="seed">Seed (opcional, mesma seed = mesma dungeon)</label>
+        <div class="actions">
+          <input id="seed" type="text" placeholder="ex.: iran-2026" autocomplete="off">
+          <button type="button" id="btn-new">Novo jogo</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="btn-save">Salvar</button>
+          <button type="button" id="btn-load">Carregar</button>
+          <button type="button" id="btn-clear-save">Apagar save</button>
+        </div>
+        <p id="save-status" class="save-status" aria-live="polite"></p>
+      </section>
+
+      <section class="card log-card" aria-label="Registro de eventos">
+        <h2>Registro</h2>
+        <ul id="log" class="log"></ul>
+      </section>
+
+      <section class="card help">
+        <h2>Como jogar</h2>
+        <ul>
+          <li><kbd>WASD</kbd> / <kbd>setas</kbd> / botões: mover (encostar no inimigo ataca)</li>
+          <li><kbd>Q</kbd>: poção · <kbd>Enter</kbd> ou <kbd>&gt;</kbd>: descer na escada · <kbd>.</kbd>: esperar</li>
+          <li>Pegue <b>!</b> poções, <b>/</b> lâmina, <b>[</b> égide, <b>$</b> moedas. A cada 5 andares, uma Sentinela guarda a escada.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer>Feito com HTML, CSS e JavaScript puros — sem dependências. Código e testes no repositório.</footer>
+
+  <script src="src/game-core.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
